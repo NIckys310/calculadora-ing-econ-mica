@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Nómina Colombia</title>
+<style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+
+      --bg-primary: #ffffff;
+
+      --bg-secondary: #f5f5f3;
+
+      --bg-tertiary: #eeede8;
+
+      --text-primary: #1a1a18;
+
+      --text-secondary: #5f5e5a;
+
+      --text-tertiary: #888780;
+
+      --border: rgba(0,0,0,0.12);
+
+      --border-hover: rgba(0,0,0,0.25);
+
+      --blue: #185FA5;
+
+      --blue-bg: #E6F1FB;
+
+      --blue-text: #0C447C;
+
+      --red: #A32D2D;
+
+      --green: #3B6D11;
+
+      --amber: #854F0B;
+
+      --amber-bg: #FAEEDA;
+
+      --amber-text: #633806;
+
+      --radius-md: 8px;
+
+      --radius-lg: 12px;
+
+    }
+ 
+    @media (prefers-color-scheme: dark) {
+
+      :root {
+
+        --bg-primary: #1e1e1c;
+
+        --bg-secondary: #2a2a28;
+
+        --bg-tertiary: #242422;
+
+        --text-primary: #f0efea;
+
+        --text-secondary: #b4b2a9;
+
+        --text-tertiary: #888780;
+
+        --border: rgba(255,255,255,0.12);
+
+        --border-hover: rgba(255,255,255,0.25);
+
+        --blue: #378ADD;
+
+        --blue-bg: #0c2a45;
+
+        --blue-text: #85B7EB;
+
+        --red: #E24B4A;
+
+        --green: #639922;
+
+        --amber: #EF9F27;
+
+        --amber-bg: #3a2510;
+
+        --amber-text: #FAC775;
+
+      }
+
+    }
+ 
+    body {
+
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+      background: var(--bg-tertiary);
+
+      color: var(--text-primary);
+
+      min-height: 100vh;
+
+      padding: 2rem 1rem;
+
+      font-size: 16px;
+
+      line-height: 1.6;
+
+    }
+ 
+    .container {
+
+      max-width: 960px;
+
+      margin: 0 auto;
+
+    }
+ 
+    .header {
+
+      margin-bottom: 2rem;
+
+    }
+ 
+    .header h1 {
+
+      font-size: 24px;
+
+      font-weight: 600;
+
+      color: var(--text-primary);
+
+      margin-bottom: 4px;
+
+    }
+ 
+    .header p {
+
+      font-size: 14px;
+
+      color: var(--text-secondary);
+
+    }
+ 
+    .panel {
+
+      background: var(--bg-primary);
+
+      border: 0.5px solid var(--border);
+
+      border-radius: var(--radius-lg);
+
+      padding: 1.5rem;
+
+      margin-bottom: 1rem;
+
+    }
+ 
+    .section-title {
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      color: var(--text-secondary);
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.06em;
+
+      margin-bottom: 1rem;
+
+    }
+ 
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+ 
+    @media (max-width: 700px) {
+
+      .grid2, .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+
+    }
+ 
+    .field { display: flex; flex-direction: column; gap: 5px; }
+ 
+    label {
+
+      font-size: 12px;
+
+      color: var(--text-secondary);
+
+      font-weight: 400;
+
+    }
+ 
+    input[type="number"],
+
+    select {
+
+      width: 100%;
+
+      padding: 8px 12px;
+
+      font-size: 14px;
+
+      border: 0.5px solid var(--border);
+
+      border-radius: var(--radius-md);
+
+      background: var(--bg-primary);
+
+      color: var(--text-primary);
+
+      transition: border-color 0.15s;
+
+      -webkit-appearance: none;
+
+    }
+ 
+    input[type="number"]:hover,
+
+    select:hover {
+
+      border-color: var(--border-hover);
+
+    }
+ 
+    input[type="number"]:focus,
+
+    select:focus {
+
+      outline: none;
+
+      border-color: var(--blue);
+
+      box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.12);
+
+    }
+ 
+    .hint {
+
+      font-size: 11px;
+
+      color: var(--text-tertiary);
+
+      margin-top: 2px;
+
+    }
+ 
+    .checks-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 8px;
+
+    }
+ 
+    @media (max-width: 480px) {
+
+      .checks-grid { grid-template-columns: 1fr; }
+
+    }
+ 
+    .toggle-row {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      font-size: 13px;
+
+      color: var(--text-primary);
+
+      padding: 4px 0;
+
+    }
+ 
+    input[type="checkbox"] {
+
+      width: 16px;
+
+      height: 16px;
+
+      accent-color: var(--blue);
+
+      cursor: pointer;
+
+      flex-shrink: 0;
+
+    }
+ 
+    /* Metric cards */
+
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+ 
+    @media (max-width: 700px) {
+
+      .metrics { grid-template-columns: 1fr 1fr; }
+
+    }
+ 
+    .metric {
+
+      background: var(--bg-secondary);
+
+      border-radius: var(--radius-md);
+
+      padding: 0.875rem 1rem;
+
+    }
+ 
+    .metric .label {
+
+      font-size: 11px;
+
+      color: var(--text-secondary);
+
+      margin-bottom: 5px;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.04em;
+
+    }
+ 
+    .metric .value {
+
+      font-size: 19px;
+
+      font-weight: 600;
+
+      color: var(--text-primary);
+
+    }
+ 
+    .metric.blue .value { color: var(--blue); }
+
+    .metric.red .value { color: var(--red); }
+
+    .metric.green .value { color: var(--green); }
+ 
+    /* Detail rows */
+
+    .detail-section { margin-bottom: 1.25rem; }
+ 
+    .detail-section-title {
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      color: var(--text-primary);
+
+      margin: 0.75rem 0 0.5rem;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+    }
+ 
+    .tag {
+
+      display: inline-block;
+
+      font-size: 11px;
+
+      padding: 2px 8px;
+
+      border-radius: 99px;
+
+      font-weight: 500;
+
+    }
+ 
+    .tag.blue { background: var(--blue-bg); color: var(--blue-text); }
+
+    .tag.amber { background: var(--amber-bg); color: var(--amber-text); }
+ 
+    .row-detail {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      font-size: 13px;
+
+      padding: 6px 0;
+
+      border-bottom: 0.5px solid var(--border);
+
+    }
+ 
+    .row-detail:last-child { border-bottom: none; }
+
+    .row-detail .name { color: var(--text-secondary); }
+
+    .row-detail .amt { font-weight: 500; color: var(--text-primary); }
+
+    .row-detail .amt.blue { color: var(--blue); }
+
+    .row-detail .amt.red { color: var(--red); }
+
+    .row-detail .amt.green { color: var(--green); }
+ 
+    .row-total {
+
+      background: var(--bg-secondary);
+
+      padding: 6px 8px;
+
+      border-radius: 6px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      margin-top: 4px;
+
+    }
+ 
+    .row-grand {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      padding: 10px 0 4px;
+
+      font-size: 15px;
+
+      font-weight: 600;
+
+    }
+ 
+    .row-grand .amt { color: var(--blue); font-size: 16px; }
+ 
+    .annual {
+
+      font-size: 12px;
+
+      color: var(--text-secondary);
+
+      text-align: right;
+
+      margin-top: 2px;
+
+    }
+ 
+    /* Bar */
+
+    .bar-section { margin-top: 1.25rem; }
+ 
+    .bar-track {
+
+      display: flex;
+
+      height: 14px;
+
+      border-radius: 99px;
+
+      overflow: hidden;
+
+      gap: 1px;
+
+      margin: 8px 0;
+
+    }
+ 
+    .bar-track div { height: 100%; transition: width 0.4s ease; }
+ 
+    .legend {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 12px;
+
+      font-size: 12px;
+
+      color: var(--text-secondary);
+
+    }
+ 
+    .legend span {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 5px;
+
+    }
+ 
+    .legend-dot {
+
+      width: 10px;
+
+      height: 10px;
+
+      border-radius: 2px;
+
+      flex-shrink: 0;
+
+    }
+ 
+    .divider {
+
+      border: none;
+
+      border-top: 0.5px solid var(--border);
+
+      margin: 1.25rem 0;
+
+    }
+ 
+    .worker-section {
+
+      background: var(--bg-secondary);
+
+      border-radius: var(--radius-md);
+
+      padding: 1rem;
+
+    }
+</style>
+</head>
+<body>
+<div class="container">
+ 
+  <div class="header">
+<h1>Calculadora de nómina — Colombia</h1>
+<p>Vista del empleador · Costo real mensual del trabajador</p>
+</div>
+ 
+  <!-- Datos básicos -->
+<div class="panel">
+<div class="section-title">Datos básicos</div>
+<div class="grid2">
+<div class="field">
+<label>Salario base mensual (COP)</label>
+<input type="number" id="salario" value="2000000" min="1423500" step="50000">
+<div class="hint">SMMLV 2025: $1.423.500</div>
+</div>
+<div class="field">
+<label>Tipo de contrato</label>
+<select id="contrato">
+<option value="indefinido">Indefinido</option>
+<option value="fijo">Término fijo</option>
+<option value="obra">Obra o labor</option>
+</select>
+</div>
+<div class="field">
+<label>Auxilio de transporte</label>
+<select id="transporte">
+<option value="si">Aplica (≤ 2 SMMLV)</option>
+<option value="no">No aplica</option>
+</select>
+</div>
+<div class="field">
+<label>Jornada laboral</label>
+<select id="jornada">
+<option value="completa">Tiempo completo</option>
+<option value="parcial">Tiempo parcial (50%)</option>
+</select>
+</div>
+</div>
+</div>
+ 
+  <!-- Activos -->
+<div class="panel">
+<div class="section-title">Activos del puesto y depreciación</div>
+<div class="grid3">
+<div class="field">
+<label>Computador / equipo (COP)</label>
+<input type="number" id="equipo" value="3000000" step="100000">
+</div>
+<div class="field">
+<label>Vida útil equipo (años)</label>
+<input type="number" id="vida_equipo" value="3" min="1" max="10">
+</div>
+<div class="field" style="display:flex;align-items:flex-end;">
+<div style="background:var(--bg-secondary);padding:8px 12px;border-radius:var(--radius-md);font-size:13px;width:100%;">
+
+          Depr. mensual: <strong id="depr_equipo_preview">$83.333</strong>
+</div>
+</div>
+<div class="field">
+<label>Escritorio / silla (COP)</label>
+<input type="number" id="mobiliario" value="1200000" step="50000">
+</div>
+<div class="field">
+<label>Vida útil mobiliario (años)</label>
+<input type="number" id="vida_mob" value="5" min="1" max="20">
+</div>
+<div class="field" style="display:flex;align-items:flex-end;">
+<div style="background:var(--bg-secondary);padding:8px 12px;border-radius:var(--radius-md);font-size:13px;width:100%;">
+
+          Depr. mensual: <strong id="depr_mob_preview">$20.000</strong>
+</div>
+</div>
+<div class="field">
+<label>Otros activos (COP)</label>
+<input type="number" id="otros_activos" value="500000" step="50000">
+</div>
+<div class="field">
+<label>Vida útil otros (años)</label>
+<input type="number" id="vida_otros" value="3" min="1" max="10">
+</div>
+<div class="field" style="display:flex;align-items:flex-end;">
+<div style="background:var(--bg-secondary);padding:8px 12px;border-radius:var(--radius-md);font-size:13px;width:100%;">
+
+          Depr. mensual: <strong id="depr_otros_preview">$13.889</strong>
+</div>
+</div>
+</div>
+</div>
+ 
+  <!-- Gastos operativos -->
+<div class="panel">
+<div class="section-title">Gastos operativos mensuales</div>
+<div class="grid3">
+<div class="field">
+<label>Arriendo / espacio (COP/mes)</label>
+<input type="number" id="arriendo" value="200000" step="10000">
+</div>
+<div class="field">
+<label>Internet / comunicaciones</label>
+<input type="number" id="internet" value="80000" step="5000">
+</div>
+<div class="field">
+<label>Dotación / EPP adicional (mes)</label>
+<input type="number" id="dotacion_extra" value="30000" step="5000">
+</div>
+</div>
+</div>
+ 
+  <!-- Parafiscales y prestaciones -->
+<div class="panel">
+<div class="section-title">Parafiscales y prestaciones</div>
+<div class="checks-grid">
+<div>
+<div class="toggle-row"><input type="checkbox" id="arl_nivel" checked><label>ARL nivel I — riesgo mínimo (0,522%)</label></div>
+<div class="toggle-row"><input type="checkbox" id="prima" checked><label>Prima de servicios (obligatoria)</label></div>
+<div class="toggle-row"><input type="checkbox" id="cesantias" checked><label>Cesantías (obligatorias)</label></div>
+<div class="toggle-row"><input type="checkbox" id="int_cesantias" checked><label>Intereses sobre cesantías (12% anual)</label></div>
+</div>
+<div>
+<div class="toggle-row"><input type="checkbox" id="vacaciones" checked><label>Vacaciones — provisión mensual</label></div>
+<div class="toggle-row"><input type="checkbox" id="sena" checked><label>Aporte SENA — 2%</label></div>
+<div class="toggle-row"><input type="checkbox" id="icbf" checked><label>Aporte ICBF — 3%</label></div>
+<div class="toggle-row"><input type="checkbox" id="ccf" checked><label>Caja de compensación familiar — 4%</label></div>
+</div>
+</div>
+</div>
+ 
+  <!-- Resultado -->
+<div class="panel" id="resultado">
+<!-- dinámico -->
+</div>
+ 
+</div>
+ 
+<script>
+
+  const SMMLV = 1423500;
+
+  const AUX_TRANSPORTE = 200000;
+ 
+  function fmt(n) {
+
+    return '$' + Math.round(n).toLocaleString('es-CO');
+
+  }
+ 
+  function calcular() {
+
+    const salarioBruto = parseFloat(document.getElementById('salario').value) || 0;
+
+    const jornada = document.getElementById('jornada').value;
+
+    const sal = jornada === 'parcial' ? salarioBruto * 0.5 : salarioBruto;
+ 
+    const tieneTransporte = document.getElementById('transporte').value === 'si';
+
+    const auxTrans = (sal <= 2 * SMMLV && tieneTransporte) ? AUX_TRANSPORTE : 0;
+
+    const baseIBC = sal;
+
+    const basePrest = sal + auxTrans;
+ 
+    // Parafiscales empleador
+
+    const salud = baseIBC * 0.085;
+
+    const pension = baseIBC * 0.12;
+
+    const sena = document.getElementById('sena').checked ? baseIBC * 0.02 : 0;
+
+    const icbf = document.getElementById('icbf').checked ? baseIBC * 0.03 : 0;
+
+    const ccf = document.getElementById('ccf').checked ? baseIBC * 0.04 : 0;
+
+    const arlPct = document.getElementById('arl_nivel').checked ? 0.00522 : 0;
+
+    const arl = baseIBC * arlPct;
+ 
+    // Prestaciones
+
+    const prima = document.getElementById('prima').checked ? basePrest / 12 : 0;
+
+    const ces = document.getElementById('cesantias').checked ? basePrest / 12 : 0;
+
+    const intCes = document.getElementById('int_cesantias').checked ? ces * 0.12 : 0;
+
+    const vac = document.getElementById('vacaciones').checked ? sal / 24 : 0;
+
+    const dotLegal = sal <= 2 * SMMLV ? Math.round(150000 / 3) : 0;
+ 
+    // Depreciación
+
+    const eq = parseFloat(document.getElementById('equipo').value) || 0;
+
+    const vEq = parseFloat(document.getElementById('vida_equipo').value) || 3;
+
+    const mob = parseFloat(document.getElementById('mobiliario').value) || 0;
+
+    const vMob = parseFloat(document.getElementById('vida_mob').value) || 5;
+
+    const otr = parseFloat(document.getElementById('otros_activos').value) || 0;
+
+    const vOtr = parseFloat(document.getElementById('vida_otros').value) || 3;
+ 
+    const dEq = eq / (vEq * 12);
+
+    const dMob = mob / (vMob * 12);
+
+    const dOtr = otr / (vOtr * 12);
+
+    const totalDepr = dEq + dMob + dOtr;
+ 
+    // Previews depreciación
+
+    document.getElementById('depr_equipo_preview').textContent = fmt(dEq);
+
+    document.getElementById('depr_mob_preview').textContent = fmt(dMob);
+
+    document.getElementById('depr_otros_preview').textContent = fmt(dOtr);
+ 
+    // Gastos
+
+    const arr = parseFloat(document.getElementById('arriendo').value) || 0;
+
+    const net = parseFloat(document.getElementById('internet').value) || 0;
+
+    const dotExt = parseFloat(document.getElementById('dotacion_extra').value) || 0;
+
+    const totalGastos = arr + net + dotExt;
+ 
+    // Totales
+
+    const totalNomina = sal + auxTrans;
+
+    const totalPara = salud + pension + sena + icbf + ccf + arl;
+
+    const totalPrest = prima + ces + intCes + vac + dotLegal;
+
+    const costoTotal = totalNomina + totalPara + totalPrest + totalDepr + totalGastos;
+ 
+    const pctPara = totalNomina > 0 ? (totalPara / totalNomina * 100).toFixed(1) : 0;
+
+    const pctPrest = totalNomina > 0 ? (totalPrest / totalNomina * 100).toFixed(1) : 0;
+
+    const pctSobre = sal > 0 ? ((costoTotal - sal) / sal * 100).toFixed(1) : 0;
+ 
+    const b1 = costoTotal > 0 ? totalNomina / costoTotal * 100 : 0;
+
+    const b2 = costoTotal > 0 ? totalPara / costoTotal * 100 : 0;
+
+    const b3 = costoTotal > 0 ? totalPrest / costoTotal * 100 : 0;
+
+    const b4 = costoTotal > 0 ? totalDepr / costoTotal * 100 : 0;
+
+    const b5 = costoTotal > 0 ? totalGastos / costoTotal * 100 : 0;
+ 
+    const trabajadorSalud = baseIBC * 0.04;
+
+    const trabajadorPension = baseIBC * 0.04;
+
+    const salNeto = sal - trabajadorSalud - trabajadorPension;
+ 
+    document.getElementById('resultado').innerHTML = `
+<div class="section-title" style="margin-bottom:1rem">Resultado — costo mensual del empleador</div>
+ 
+      <div class="metrics">
+<div class="metric blue">
+<div class="label">Costo total</div>
+<div class="value">${fmt(costoTotal)}</div>
+</div>
+<div class="metric">
+<div class="label">Nómina directa</div>
+<div class="value">${fmt(totalNomina)}</div>
+</div>
+<div class="metric red">
+<div class="label">Sobrecosto real</div>
+<div class="value">${pctSobre}%</div>
+</div>
+<div class="metric green">
+<div class="label">Neto del trabajador</div>
+<div class="value">${fmt(salNeto)}</div>
+</div>
+</div>
+ 
+      <hr class="divider">
+ 
+      <!-- Nómina -->
+<div class="detail-section">
+<div class="detail-section-title">Nómina directa</div>
+<div class="row-detail"><span class="name">Salario base</span><span class="amt">${fmt(sal)}</span></div>
+
+        ${auxTrans > 0 ? `<div class="row-detail"><span class="name">Auxilio de transporte <span class="tag blue">legal</span></span><span class="amt">${fmt(auxTrans)}</span></div>` : ''}
+<div class="row-total"><span>Total nómina</span><span>${fmt(totalNomina)}</span></div>
+</div>
+ 
+      <!-- Parafiscales -->
+<div class="detail-section">
+<div class="detail-section-title">Aportes parafiscales <span class="tag amber">${pctPara}% del salario</span></div>
+<div class="row-detail"><span class="name">Salud — empleador 8,5% sobre IBC</span><span class="amt red">${fmt(salud)}</span></div>
+<div class="row-detail"><span class="name">Pensión — empleador 12% sobre IBC</span><span class="amt red">${fmt(pension)}</span></div>
+
+        ${sena > 0 ? `<div class="row-detail"><span class="name">SENA — 2%</span><span class="amt red">${fmt(sena)}</span></div>` : ''}
+
+        ${icbf > 0 ? `<div class="row-detail"><span class="name">ICBF — 3%</span><span class="amt red">${fmt(icbf)}</span></div>` : ''}
+
+        ${ccf > 0 ? `<div class="row-detail"><span class="name">Caja de compensación familiar — 4%</span><span class="amt red">${fmt(ccf)}</span></div>` : ''}
+
+        ${arl > 0 ? `<div class="row-detail"><span class="name">ARL riesgo I (0,522%)</span><span class="amt red">${fmt(arl)}</span></div>` : ''}
+<div class="row-total"><span>Total parafiscales</span><span style="color:var(--red)">${fmt(totalPara)}</span></div>
+</div>
+ 
+      <!-- Prestaciones -->
+<div class="detail-section">
+<div class="detail-section-title">Prestaciones sociales <span class="tag amber">${pctPrest}% del salario</span></div>
+
+        ${prima > 0 ? `<div class="row-detail"><span class="name">Prima de servicios — 1/12 (sal + transp)</span><span class="amt red">${fmt(prima)}</span></div>` : ''}
+
+        ${ces > 0 ? `<div class="row-detail"><span class="name">Cesantías — 1/12 (sal + transp)</span><span class="amt red">${fmt(ces)}</span></div>` : ''}
+
+        ${intCes > 0 ? `<div class="row-detail"><span class="name">Intereses sobre cesantías — 12% anual</span><span class="amt red">${fmt(intCes)}</span></div>` : ''}
+
+        ${vac > 0 ? `<div class="row-detail"><span class="name">Vacaciones — 15 días/año (provisionado)</span><span class="amt red">${fmt(vac)}</span></div>` : ''}
+
+        ${dotLegal > 0 ? `<div class="row-detail"><span class="name">Dotación legal — 3 veces/año <span class="tag blue">≤ 2 SMMLV</span></span><span class="amt red">${fmt(dotLegal)}</span></div>` : ''}
+<div class="row-total"><span>Total prestaciones</span><span style="color:var(--red)">${fmt(totalPrest)}</span></div>
+</div>
+ 
+      <!-- Depreciación -->
+
+      ${totalDepr > 0 ? `
+<div class="detail-section">
+<div class="detail-section-title">Depreciación de activos (mensual)</div>
+
+        ${dEq > 0 ? `<div class="row-detail"><span class="name">Computador / equipo — vida útil ${vEq} años</span><span class="amt blue">${fmt(dEq)}</span></div>` : ''}
+
+        ${dMob > 0 ? `<div class="row-detail"><span class="name">Mobiliario — vida útil ${vMob} años</span><span class="amt blue">${fmt(dMob)}</span></div>` : ''}
+
+        ${dOtr > 0 ? `<div class="row-detail"><span class="name">Otros activos — vida útil ${vOtr} años</span><span class="amt blue">${fmt(dOtr)}</span></div>` : ''}
+<div class="row-total"><span>Total depreciación</span><span style="color:var(--blue)">${fmt(totalDepr)}</span></div>
+</div>` : ''}
+ 
+      <!-- Gastos operativos -->
+
+      ${totalGastos > 0 ? `
+<div class="detail-section">
+<div class="detail-section-title">Gastos operativos mensuales</div>
+
+        ${arr > 0 ? `<div class="row-detail"><span class="name">Arriendo / espacio de trabajo</span><span class="amt blue">${fmt(arr)}</span></div>` : ''}
+
+        ${net > 0 ? `<div class="row-detail"><span class="name">Internet / comunicaciones</span><span class="amt blue">${fmt(net)}</span></div>` : ''}
+
+        ${dotExt > 0 ? `<div class="row-detail"><span class="name">Dotación / EPP adicional</span><span class="amt blue">${fmt(dotExt)}</span></div>` : ''}
+<div class="row-total"><span>Total gastos operativos</span><span style="color:var(--blue)">${fmt(totalGastos)}</span></div>
+</div>` : ''}
+ 
+      <hr class="divider">
+ 
+      <div class="row-grand">
+<span>Costo total mensual para el empleador</span>
+<span class="amt">${fmt(costoTotal)}</span>
+</div>
+<div class="annual">Costo anual estimado: ${fmt(costoTotal * 12)}</div>
+ 
+      <!-- Barra de composición -->
+<div class="bar-section">
+<div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px;">Composición del costo total</div>
+<div class="bar-track">
+<div style="width:${b1.toFixed(1)}%;background:#185FA5;"></div>
+<div style="width:${b2.toFixed(1)}%;background:#A32D2D;"></div>
+<div style="width:${b3.toFixed(1)}%;background:#854F0B;"></div>
+<div style="width:${b4.toFixed(1)}%;background:#3B6D11;"></div>
+<div style="width:${b5.toFixed(1)}%;background:#888780;"></div>
+</div>
+<div class="legend">
+<span><span class="legend-dot" style="background:#185FA5"></span>Nómina ${b1.toFixed(0)}%</span>
+<span><span class="legend-dot" style="background:#A32D2D"></span>Parafiscales ${b2.toFixed(0)}%</span>
+<span><span class="legend-dot" style="background:#854F0B"></span>Prestaciones ${b3.toFixed(0)}%</span>
+
+          ${b4 > 0 ? `<span><span class="legend-dot" style="background:#3B6D11"></span>Depreciación ${b4.toFixed(0)}%</span>` : ''}
+
+          ${b5 > 0 ? `<span><span class="legend-dot" style="background:#888780"></span>Gastos op. ${b5.toFixed(0)}%</span>` : ''}
+</div>
+</div>
+ 
+      <hr class="divider">
+ 
+      <!-- Descuentos del trabajador -->
+<div class="worker-section">
+<div style="font-size:13px;font-weight:600;margin-bottom:0.75rem;color:var(--text-primary)">Descuentos del trabajador (informativo)</div>
+<div class="row-detail"><span class="name">Salud — aporte trabajador 4%</span><span class="amt">${fmt(trabajadorSalud)}</span></div>
+<div class="row-detail"><span class="name">Pensión — aporte trabajador 4%</span><span class="amt">${fmt(trabajadorPension)}</span></div>
+<div class="row-detail"><span class="name">Total descuentos legales</span><span class="amt red">${fmt(trabajadorSalud + trabajadorPension)}</span></div>
+<div class="row-detail" style="border-bottom:none"><span class="name" style="font-weight:600">Salario neto que recibe el trabajador</span><span class="amt green" style="font-size:15px">${fmt(salNeto)}</span></div>
+</div>
+
+    `;
+
+  }
+ 
+  // Listeners
+
+  ['salario','jornada','transporte','equipo','vida_equipo','mobiliario','vida_mob',
+
+   'otros_activos','vida_otros','arriendo','internet','dotacion_extra'].forEach(id => {
+
+    document.getElementById(id).addEventListener('input', calcular);
+
+  });
+ 
+  ['arl_nivel','prima','cesantias','int_cesantias','vacaciones','sena','icbf','ccf'].forEach(id => {
+
+    document.getElementById(id).addEventListener('change', calcular);
+
+  });
+ 
+  calcular();
+</script>
+</body>
+</html>
+ 
